@@ -105,4 +105,8 @@ python controller/mac_dualsense_servo.py
 
 To send servo angles manually without a controller, use the [Kotlin Arduino debugger](launcher/README.md#arduino-command-debugger).
 
+### Standalone RFID patrol robot
+
+The Arduino UNO RFID-based access-control and patrol robot firmware is in Arduino/RFIDPatrolRobot/. It adds line-following patrol, checkpoint RFID UID verification, LCD status messages, denied-access buzzer alerts, ultrasonic obstacle stops and optional SD event logging. It is a separate UNO firmware project and does not replace the existing BLE servo sketch. See Arduino/RFIDPatrolRobot/README.md for wiring, UID enrollment, build and upload instructions.
+
 See [troubleshooting](docs/troubleshooting.md) if the stream does not appear. For implementation details, see [architecture](docs/architecture.md).
