@@ -341,18 +341,24 @@ void loop() {
   if (clearingCheckpoint) {
     if (isCheckpointMarker(leftOnLine, rightOnLine)) {
       markerClearTiming = false;
-      driveForward();
-    } else {
-      stopMotors();
+    } else if (!markerClearTiming) {
+      markerClearSinceMs = millis();
+      markerClearTiming = true;
+    } else if (millis() - markerClearSinceMs >= CHECKPOINT_REARM_DELAY_MS) {
+      clearingCheckpoint = false;
+      checkpointArmed = true;
+      markerClearTiming = false;
+    }
 
-      if (!markerClearTiming) {
-        markerClearSinceMs = millis();
-        markerClearTiming = true;
-      } else if (millis() - markerClearSinceMs >= CHECKPOINT_REARM_DELAY_MS) {
-        clearingCheckpoint = false;
-        checkpointArmed = true;
-        markerClearTiming = false;
-      }
+    // Keep following the ordinary track while moving off the wider checkpoint
+    // stripe. Stopping here would leave the robot stranded as soon as one IR
+    // sensor stopped seeing the marker.
+    if (leftOnLine && !rightOnLine) {
+      steerLeft();
+    } else if (!leftOnLine && rightOnLine) {
+      steerRight();
+    } else {
+      driveForward();
     }
 
     delay(20);
